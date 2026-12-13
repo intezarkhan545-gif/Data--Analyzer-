@@ -3,10 +3,12 @@ import pandas as pd
 import streamlit as st
 
 from cleaning import show_cleaning
+from pivot import show_pivot
 from utils import load_data, read_file, sample_data, sheet_names, to_excel
 
 st.set_page_config(page_title="Data Analyzer", page_icon="📊", layout="wide")
 st.title("📊 Data Analyzer")
+st.caption("Developer: Intezar Khan")
 
 with st.sidebar:
     st.header("Data")
@@ -52,7 +54,7 @@ with st.sidebar:
     except ValueError as error:
         st.warning(f"Excel nahi ban payi: {error}")
 
-preview, cleaning = st.tabs(["Data preview", "Data cleaning"])
+preview, cleaning, pivot = st.tabs(["Data preview", "Data cleaning", "Pivot table"])
 
 with preview:
     a, b, c, d = st.columns(4)
@@ -80,3 +82,6 @@ with preview:
 
 with cleaning:
     show_cleaning()
+
+with pivot:
+    show_pivot()
