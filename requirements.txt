@@ -1,0 +1,6 @@
+streamlit>=1.40
+pandas>=2.2,<3
+numpy
+plotly
+openpyxl
+jinja2
